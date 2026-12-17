@@ -1,0 +1,15 @@
+name: Keep Render API Warm
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Render health endpoint
+        run: curl -fsS --max-time 70 https://atom-api-f3ia.onrender.com/api/v1/health
